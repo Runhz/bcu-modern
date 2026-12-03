@@ -1,0 +1,63 @@
+<Window x:Class="BulkCrapUninstaller.Wpf.Views.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="偏好设置"
+        Width="560"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Brush.Frame}"
+        Foreground="{DynamicResource Brush.TextPrimary}"
+        FontFamily="Microsoft YaHei UI, Segoe UI">
+    <StackPanel Margin="18">
+        <!-- Appearance -->
+        <Border Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="外观与视觉主题" FontSize="13.5" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="180" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="色彩模式（Style B 极简线性风）" VerticalAlignment="Center" FontSize="12.5" Foreground="{DynamicResource Brush.TextMuted}" />
+                    <ComboBox x:Name="ThemeCombo" Grid.Column="1" Style="{StaticResource StyleB.ComboBox}">
+                        <ComboBoxItem Content="跟随 Windows 系统" Tag="System" />
+                        <ComboBoxItem Content="浅色模式 (Light)" Tag="Light" />
+                        <ComboBoxItem Content="深色模式 (Dark)" Tag="Dark" />
+                    </ComboBox>
+                </Grid>
+                <CheckBox x:Name="GroupAlphaCheck" Style="{StaticResource StyleB.CheckBox}" Content="按首字母对列表进行分组" Margin="0,4" />
+            </StackPanel>
+        </Border>
+
+        <!-- Scanning Performance -->
+        <Border Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="扫描引擎与启动速度" FontSize="13.5" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <TextBlock Text="首屏默认仅读取注册表与本地缓存实现秒开，以下补充任务在后台异步执行：" FontSize="11.5" Foreground="{DynamicResource Brush.TextMuted}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                <CheckBox x:Name="BgStoreCheck" Style="{StaticResource StyleB.CheckBox}" Content="后台探测 Microsoft Store 商店应用" Margin="0,4" />
+                <CheckBox x:Name="BgPackagesCheck" Style="{StaticResource StyleB.CheckBox}" Content="后台探测 Steam / Scoop / Chocolatey / Oculus 应用" Margin="0,4" />
+                <CheckBox x:Name="BgSizeCheck" Style="{StaticResource StyleB.CheckBox}" Content="后台计算缺失的安装文件夹精确占用体积" Margin="0,4" />
+                <CheckBox x:Name="StartupDeepDriveCheck" Style="{StaticResource StyleB.CheckBox}" Content="启动后自动执行深度目录与 Windows 功能扫描（较慢）" Margin="0,4" />
+                <CheckBox x:Name="DeepWinUpdatesCheck" Style="{StaticResource StyleB.CheckBox}" Content="深度扫描时同时包含 Windows 更新记录" Margin="0,4" />
+                <Button Style="{StaticResource StyleB.Button.Secondary}" Content="清空本地元数据缓存 (InfoCache.xml)" HorizontalAlignment="Left" Margin="0,10,0,0" Click="ClearCache_Click" />
+            </StackPanel>
+        </Border>
+
+        <!-- Uninstall Safety Defaults -->
+        <Border Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="卸载安全与自动化默认选项" FontSize="13.5" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <CheckBox x:Name="PreferQuietCheck" Style="{StaticResource StyleB.CheckBox}" Content="批量卸载优先选用静默参数" Margin="0,4" />
+                <CheckBox x:Name="RestorePointCheck" Style="{StaticResource StyleB.CheckBox}" Content="卸载前默认勾选创建系统还原点" Margin="0,4" />
+                <CheckBox x:Name="AutomatizeCheck" Style="{StaticResource StyleB.CheckBox}" Content="启用非静默安装向导自动点击辅助 (UninstallerAutomatizer)" Margin="0,4" />
+                <CheckBox x:Name="SimulateDefaultCheck" Style="{StaticResource StyleB.CheckBox}" Content="默认开启 Dry-Run 模拟演练模式（仅演示，不执行实际删除）" Margin="0,4" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Style="{StaticResource StyleB.Button.Secondary}" Content="取消" IsCancel="True" MinWidth="82" Margin="0,0,8,0" />
+            <Button Style="{StaticResource StyleB.Button.Primary}" Content="保存设置" IsDefault="True" MinWidth="92" Click="Save_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

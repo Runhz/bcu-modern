@@ -10,21 +10,23 @@ using System.Text;
 using System.Threading.Tasks;
 using Klocman.Extensions;
 using Klocman.IO;
-using Scripting;
+// Late-bound Scripting.FileSystemObject replaces COMReference for .NET SDK build compatibility
 using File = System.IO.File;
 
 namespace UninstallTools.Factory.InfoAdders
 {
     public class FastSizeGenerator : IMissingInfoAdder
     {
-        private static readonly FileSystemObjectClass _fileSystemObject;
+        private static readonly dynamic _fileSystemObject;
         private static bool _everythingAvailable;
 
         static FastSizeGenerator()
         {
             try
             {
-                _fileSystemObject = new FileSystemObjectClass();
+                var fsoType = Type.GetTypeFromProgID("Scripting.FileSystemObject");
+                if (fsoType != null)
+                    _fileSystemObject = Activator.CreateInstance(fsoType);
             }
             catch (Exception ex)
             {

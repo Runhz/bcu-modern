@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Nullable>enable</Nullable>
+		<OutputPath>..\..\bin\ModernTests\$(Configuration)\$(Platform)\</OutputPath>
+		<NoWarn>CA1707;CA1861;CA1416;CS0436</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\BulkCrapUninstaller.Wpf\BulkCrapUninstaller.Wpf.csproj" />
+		<ProjectReference Include="..\UninstallTools\UninstallTools.csproj" />
+		<ProjectReference Include="..\KlocTools\KlocTools.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.9.0" />
+		<PackageReference Include="MSTest.TestAdapter" Version="4.4.0" />
+		<PackageReference Include="MSTest.TestFramework" Version="4.4.0" />
+	</ItemGroup>
+</Project>

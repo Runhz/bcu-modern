@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<AssemblyName>BCUninstaller</AssemblyName>
+		<RootNamespace>BulkCrapUninstaller.Wpf</RootNamespace>
+		<Product>Bulk Crap Uninstaller</Product>
+		<AssemblyTitle>Remove large amounts of unwanted applications quickly</AssemblyTitle>
+
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<EnableDefaultPageItems>true</EnableDefaultPageItems>
+
+		<OutputPath>..\..\bin\Modern\$(Configuration)\$(Platform)\</OutputPath>
+		<ApplicationIcon>..\BulkCrapUninstaller\Resources\logo.ico</ApplicationIcon>
+		<NoWarn>CA1416;CA1031;CS0436</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Content Include="..\..\NOTICE">
+			<Link>NOTICE</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<Visible>False</Visible>
+		</Content>
+		<Content Include="..\..\PrivacyPolicy.txt">
+			<Link>PrivacyPolicy.txt</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<Visible>False</Visible>
+		</Content>
+		<Content Include="..\..\Licence.txt">
+			<Link>Licence.txt</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<Visible>False</Visible>
+		</Content>
+		<Content Include="..\..\doc\BCU_manual.html">
+			<Link>BCU_manual.html</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<Visible>False</Visible>
+		</Content>
+		<Content Include="..\es.exe">
+			<Link>es.exe</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<Visible>False</Visible>
+		</Content>
+		<Content Include="..\BulkCrapUninstaller\Resources\MicrosoftProgram_Install_and_Uninstall.meta.diagcab">
+			<Link>Resources\MicrosoftProgram_Install_and_Uninstall.meta.diagcab</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<Visible>False</Visible>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\KlocTools\KlocTools.csproj" />
+		<ProjectReference Include="..\PortableSettingsProvider\PortableSettingsProvider.csproj" />
+		<ProjectReference Include="..\UninstallTools\UninstallTools.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="..\BulkCrapUninstaller\Resources\logo.ico">
+			<Link>Resources\logo.ico</Link>
+		</Resource>
+	</ItemGroup>
+
+	<Target Name="CopyHelperTools" AfterTargets="Build">
+		<PropertyGroup>
+			<_HelperSourceDir>..\..\bin\$(Configuration)\$(Platform)\</_HelperSourceDir>
+		</PropertyGroup>
+		<ItemGroup Condition="Exists('$(_HelperSourceDir)')">
+			<_HelperBinaryFiles Include="$(_HelperSourceDir)*.exe;$(_HelperSourceDir)*.dll;$(_HelperSourceDir)*.deps.json;$(_HelperSourceDir)*.runtimeconfig.json"
+			                    Exclude="$(_HelperSourceDir)BCUninstaller.*;$(_HelperSourceDir)BulkCrapUninstaller.*;$(_HelperSourceDir)SimpleTreeMap.*;$(_HelperSourceDir)ObjectListView.*;$(_HelperSourceDir)NBug.*" />
+			<_HelperFilesToCopy Include="@(_HelperBinaryFiles)" Condition="!Exists('$(OutputPath)%(Filename)%(Extension)')" />
+		</ItemGroup>
+		<Copy SourceFiles="@(_HelperFilesToCopy)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" Condition="'@(_HelperFilesToCopy)' != ''" />
+	</Target>
+</Project>

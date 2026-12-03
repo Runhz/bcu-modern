@@ -1,0 +1,844 @@
+<UserControl x:Class="BulkCrapUninstaller.Wpf.Views.MainShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:BulkCrapUninstaller.Wpf.Helpers"
+             xmlns:vm="clr-namespace:BulkCrapUninstaller.Wpf.ViewModels"
+             Background="{DynamicResource Brush.Frame}"
+             Foreground="{DynamicResource Brush.TextPrimary}"
+             FontFamily="Microsoft YaHei UI, Segoe UI"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <helpers:BindingProxy x:Key="VmProxy" Data="{Binding}" />
+
+        <DataTemplate DataType="{x:Type vm:BadgeModel}">
+            <Border x:Name="Pill"
+                    CornerRadius="4"
+                    Padding="6,2"
+                    Margin="0,0,4,0"
+                    BorderThickness="1"
+                    Background="{DynamicResource Brush.Subtle}"
+                    BorderBrush="{DynamicResource Brush.Border}">
+                <TextBlock x:Name="PillText"
+                           Text="{Binding Label}"
+                           FontSize="10.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource Brush.TextMuted}" />
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Tone}" Value="Ok">
+                    <Setter TargetName="Pill" Property="Background" Value="{DynamicResource Brush.OkSubtle}" />
+                    <Setter TargetName="Pill" Property="BorderBrush" Value="{DynamicResource Brush.OkBorder}" />
+                    <Setter TargetName="PillText" Property="Foreground" Value="{DynamicResource Brush.OkText}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Tone}" Value="Info">
+                    <Setter TargetName="Pill" Property="Background" Value="{DynamicResource Brush.InfoSubtle}" />
+                    <Setter TargetName="Pill" Property="BorderBrush" Value="{DynamicResource Brush.InfoBorder}" />
+                    <Setter TargetName="PillText" Property="Foreground" Value="{DynamicResource Brush.InfoText}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Tone}" Value="Warn">
+                    <Setter TargetName="Pill" Property="Background" Value="{DynamicResource Brush.WarnSubtle}" />
+                    <Setter TargetName="Pill" Property="BorderBrush" Value="{DynamicResource Brush.WarnBorder}" />
+                    <Setter TargetName="PillText" Property="Foreground" Value="{DynamicResource Brush.WarnText}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Tone}" Value="Danger">
+                    <Setter TargetName="Pill" Property="Background" Value="{DynamicResource Brush.DangerSubtle}" />
+                    <Setter TargetName="Pill" Property="BorderBrush" Value="{DynamicResource Brush.DangerBorder}" />
+                    <Setter TargetName="PillText" Property="Foreground" Value="{DynamicResource Brush.DangerText}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="216" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Category Sidebar -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource Brush.Frame}"
+                BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="0,0,1,0">
+            <DockPanel Margin="12,14,12,12">
+                <!-- Brand Header -->
+                <StackPanel DockPanel.Dock="Top" Margin="6,2,6,14" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="26"
+                            Height="26"
+                            CornerRadius="6"
+                            Background="{DynamicResource Brush.Accent}"
+                            Margin="0,0,10,0">
+                        <TextBlock Text="BC"
+                                   FontSize="11.5"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource Brush.AccentFg}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="BCUninstaller"
+                                       FontSize="13.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Brush.TextPrimary}" />
+                            <Border Margin="6,0,0,0"
+                                    Padding="5,1"
+                                    CornerRadius="4"
+                                    Background="{DynamicResource Brush.Subtle}"
+                                    BorderBrush="{DynamicResource Brush.Border}"
+                                    BorderThickness="1">
+                                <TextBlock Text="v6.3" FontSize="10" Foreground="{DynamicResource Brush.TextMuted}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="应用程序卸载工作台" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,1,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Bottom Stats + Quick Startup Manager -->
+                <Border DockPanel.Dock="Bottom"
+                        Background="{DynamicResource Brush.Surface}"
+                        BorderBrush="{DynamicResource Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="11,10"
+                        Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding SummaryText}"
+                                   FontSize="11.5"
+                                   FontWeight="Medium"
+                                   Foreground="{DynamicResource Brush.TextPrimary}"
+                                   TextWrapping="Wrap" />
+                        <Button Margin="0,8,0,0"
+                                Style="{StaticResource StyleB.Button.Secondary}"
+                                Command="{Binding OpenStartupManagerCommand}"
+                                HorizontalContentAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="13" Height="13" Margin="0,0,6,0">
+                                    <Path Data="{StaticResource Icon.Rocket}"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.7"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="启动项管理" FontSize="12" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Categories + Visibility Toggles -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="应用分类"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Brush.TextMuted}"
+                                   Margin="8,2,8,6" />
+
+                        <RadioButton Style="{StaticResource StyleB.SidebarCategory}" IsChecked="{Binding IsCategoryAll}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                    <Path Data="{StaticResource Icon.Apps}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.7" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Grid.Column="1" Text="所有应用" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding AllCount}" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
+                            </Grid>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource StyleB.SidebarCategory}" IsChecked="{Binding IsCategoryDesktop}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                    <Path Data="{StaticResource Icon.Desktop}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.7" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Grid.Column="1" Text="桌面程序" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding DesktopCount}" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
+                            </Grid>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource StyleB.SidebarCategory}" IsChecked="{Binding IsCategoryStore}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                    <Path Data="{StaticResource Icon.Store}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.7" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Grid.Column="1" Text="商店应用" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding StoreCount}" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
+                            </Grid>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource StyleB.SidebarCategory}" IsChecked="{Binding IsCategoryLarge}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                    <Path Data="{StaticResource Icon.Archive}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.7" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Grid.Column="1" Text="大体积 (>500M)" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding LargeCount}" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
+                            </Grid>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource StyleB.SidebarCategory}" IsChecked="{Binding IsCategoryRecent}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                    <Path Data="{StaticResource Icon.Clock}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.7" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Grid.Column="1" Text="近期安装 (30天)" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding RecentCount}" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
+                            </Grid>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource StyleB.SidebarCategory}" IsChecked="{Binding IsCategoryAttention}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                    <Path Data="{StaticResource Icon.Alert}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.7" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Grid.Column="1" Text="异常与受保护" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding AttentionCount}" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
+                            </Grid>
+                        </RadioButton>
+
+                        <Border Height="1" Background="{DynamicResource Brush.Border}" Margin="6,14,6,12" />
+
+                        <TextBlock Text="显示过滤"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Brush.TextMuted}"
+                                   Margin="8,0,8,6" />
+
+                        <CheckBox Margin="8,2" Style="{StaticResource StyleB.ToggleSwitch}" Content="显示系统组件" IsChecked="{Binding ShowSystemComponents}" />
+                        <CheckBox Margin="8,2" Style="{StaticResource StyleB.ToggleSwitch}" Content="显示系统更新" IsChecked="{Binding ShowUpdates}" />
+                        <CheckBox Margin="8,2" Style="{StaticResource StyleB.ToggleSwitch}" Content="显示受保护项" IsChecked="{Binding ShowProtectedItems}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Right Main Workspace -->
+        <Grid Grid.Column="1" Background="{DynamicResource Brush.Surface}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Action Toolbar -->
+            <Border Grid.Row="0"
+                    Background="{DynamicResource Brush.Surface}"
+                    BorderBrush="{DynamicResource Brush.Border}"
+                    BorderThickness="0,0,0,1"
+                    Padding="14,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Cluster: Search + Core Actions -->
+                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Search Box -->
+                        <Border Width="265"
+                                Height="33"
+                                CornerRadius="6"
+                                Background="{DynamicResource Brush.Frame}"
+                                BorderBrush="{DynamicResource Brush.Border}"
+                                BorderThickness="1"
+                                Margin="0,0,10,0">
+                            <Grid Margin="9,0,6,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Viewbox Width="13.5" Height="13.5" Margin="0,0,7,0" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource Icon.Search}"
+                                          Stroke="{DynamicResource Brush.TextMuted}"
+                                          StrokeThickness="1.7"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round" />
+                                </Viewbox>
+                                <Grid Grid.Column="1">
+                                    <TextBox x:Name="SearchBox"
+                                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="{DynamicResource Brush.TextPrimary}"
+                                             CaretBrush="{DynamicResource Brush.TextPrimary}"
+                                             FontSize="12.5"
+                                             VerticalContentAlignment="Center"
+                                             Padding="0" />
+                                    <TextBlock Text="搜索名称、发布商或路径 (Ctrl+F)"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               VerticalAlignment="Center"
+                                               IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                                <Button Grid.Column="2"
+                                        Style="{StaticResource StyleB.Button.Ghost}"
+                                        Padding="4"
+                                        MinHeight="20"
+                                        Command="{Binding ClearSearchCommand}"
+                                        ToolTip="清空搜索">
+                                    <Button.Visibility>
+                                        <Binding Path="Text.Length" ElementName="SearchBox" Converter="{StaticResource BoolToVis}" />
+                                    </Button.Visibility>
+                                    <Viewbox Width="10" Height="10">
+                                        <Path Data="{StaticResource Icon.Close}" Stroke="{DynamicResource Brush.TextMuted}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                    </Viewbox>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- Primary Action Buttons -->
+                        <Button Style="{StaticResource StyleB.Button.Danger}"
+                                Command="{Binding UninstallSelectedCommand}"
+                                Margin="0,0,6,0"
+                                ToolTip="标准卸载选中/高亮应用 (Delete)">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="13" Height="13" Margin="0,0,6,0">
+                                    <Path Data="{StaticResource Icon.Trash}" Stroke="#FFFFFF" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="卸载" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource StyleB.Button.Primary}"
+                                Command="{Binding QuietUninstallSelectedCommand}"
+                                Margin="0,0,6,0"
+                                ToolTip="优先采用静默参数无感卸载选中应用">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="13" Height="13" Margin="0,0,6,0">
+                                    <Path Data="{StaticResource Icon.Bolt}" Stroke="{DynamicResource Brush.AccentFg}" StrokeThickness="1.7" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="静默卸载" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource StyleB.Button.Secondary}"
+                                Command="{Binding ScanJunkSelectedCommand}"
+                                Margin="0,0,6,0"
+                                ToolTip="扫描选中应用的注册表及文件残留">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="13" Height="13" Margin="0,0,6,0">
+                                    <Path Data="{StaticResource Icon.Broom}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="扫描残留" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource StyleB.Button.Secondary}"
+                                Command="{Binding DeepScanCommand}"
+                                Margin="0,0,6,0"
+                                ToolTip="执行全量深度扫描（绿色软件目录、Windows功能、签名校验）">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="13" Height="13" Margin="0,0,6,0">
+                                    <Path Data="{StaticResource Icon.Radar}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" />
+                                </Viewbox>
+                                <TextBlock Text="深度扫描" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource StyleB.Button.Ghost}"
+                                Command="{Binding RefreshFastCommand}"
+                                Padding="8,6"
+                                ToolTip="快速刷新应用列表 (F5)">
+                            <Viewbox Width="14" Height="14">
+                                <Path Data="{StaticResource Icon.Refresh}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeLineJoin="Round" />
+                            </Viewbox>
+                        </Button>
+                    </WrapPanel>
+
+                    <!-- Right Cluster: Column Config, Theme Switch, More Menu -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                        <Button x:Name="ColumnsButton"
+                                Style="{StaticResource StyleB.Button.Ghost}"
+                                Margin="0,0,4,0"
+                                Click="ColumnsButton_Click"
+                                ToolTip="自定义显示列">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="13.5" Height="13.5" Margin="0,0,5,0">
+                                    <Path Data="{StaticResource Icon.Columns}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeLineJoin="Round" />
+                                </Viewbox>
+                                <TextBlock Text="列设置" />
+                            </StackPanel>
+                        </Button>
+
+                        <Popup x:Name="ColumnsPopup"
+                               PlacementTarget="{Binding ElementName=ColumnsButton}"
+                               Placement="Bottom"
+                               StaysOpen="False"
+                               AllowsTransparency="True"
+                               VerticalOffset="6">
+                            <Border Background="{DynamicResource Brush.Surface}"
+                                    BorderBrush="{DynamicResource Brush.BorderStrong}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="12"
+                                    MinWidth="210">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.14" Color="#000000" />
+                                </Border.Effect>
+                                <StackPanel>
+                                    <TextBlock Text="显示附加信息列"
+                                               FontSize="11.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               Margin="0,0,0,8" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="发布商独立列" IsChecked="{Binding ColumnVisibility.ShowPublisher}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="安装位置" IsChecked="{Binding ColumnVisibility.ShowInstallLocation}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="卸载器类型" IsChecked="{Binding ColumnVisibility.ShowUninstallerKind}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="程序架构 (x64/x86)" IsChecked="{Binding ColumnVisibility.ShowArchitecture}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="数字签名状态" IsChecked="{Binding ColumnVisibility.ShowCertificate}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="启动项数量" IsChecked="{Binding ColumnVisibility.ShowStartups}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="卸载命令" IsChecked="{Binding ColumnVisibility.ShowUninstallString}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="静默卸载命令" IsChecked="{Binding ColumnVisibility.ShowQuietUninstallString}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="MSI 产品代码 (GUID)" IsChecked="{Binding ColumnVisibility.ShowProductCode}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="注册表路径" IsChecked="{Binding ColumnVisibility.ShowRegistryPath}" Margin="0,3" />
+                                    <CheckBox Style="{StaticResource StyleB.CheckBox}" Content="自定义备注" IsChecked="{Binding ColumnVisibility.ShowCustomNote}" Margin="0,3" />
+                                    <Separator Margin="0,8,0,6" />
+                                    <Button Style="{StaticResource StyleB.Button.Ghost}"
+                                            Content="恢复默认精简列"
+                                            Command="{Binding ResetColumnsCommand}"
+                                            HorizontalContentAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+
+                        <Button Style="{StaticResource StyleB.Button.Ghost}"
+                                Command="{Binding CycleThemeCommand}"
+                                Margin="0,0,6,0"
+                                ToolTip="切换界面配色（跟随系统 / 浅色 / 深色）">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="13.5" Height="13.5" Margin="0,0,5,0">
+                                    <Path x:Name="ThemeIconPath"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.6"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round">
+                                        <Path.Style>
+                                            <Style TargetType="Path">
+                                                <Setter Property="Data" Value="{StaticResource Icon.Monitor}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ThemeModeLabel}" Value="浅色">
+                                                        <Setter Property="Data" Value="{StaticResource Icon.Sun}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ThemeModeLabel}" Value="深色">
+                                                        <Setter Property="Data" Value="{StaticResource Icon.Moon}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Path.Style>
+                                    </Path>
+                                </Viewbox>
+                                <TextBlock Text="{Binding ThemeModeLabel}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="MoreMenuButton"
+                                Style="{StaticResource StyleB.Button.Secondary}"
+                                Padding="10,6"
+                                Click="MoreMenuButton_Click"
+                                ToolTip="更多功能、导出与系统工具">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="14" Height="14" Margin="0,0,5,0">
+                                    <Canvas Width="24" Height="24">
+                                        <Path Data="{StaticResource Icon.More}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    </Canvas>
+                                </Viewbox>
+                                <TextBlock Text="更多" />
+                            </StackPanel>
+                            <Button.ContextMenu>
+                                <ContextMenu x:Name="MoreContextMenu" Placement="Bottom">
+                                    <MenuItem Header="全选当前列表" Command="{Binding SelectAllVisibleCommand}" />
+                                    <MenuItem Header="反选当前列表" Command="{Binding InvertSelectionVisibleCommand}" />
+                                    <MenuItem Header="取消所有勾选" Command="{Binding ClearSelectionCommand}" />
+                                    <Separator />
+                                    <MenuItem Header="按首字母分组显示" IsCheckable="True" IsChecked="{Binding GroupAlphabetically}" />
+                                    <MenuItem Header="扫描 Program Files 孤立残留..." Command="{Binding ScanProgramFilesOrphansCommand}" />
+                                    <MenuItem Header="强力手动卸载目标窗口 / 文件 (UniversalUninstaller)..." Command="{Binding ManualUninstallCommand}" />
+                                    <MenuItem Header="从指定文件夹分析并卸载..." Command="{Binding UninstallFromDirectoryCommand}" />
+                                    <Separator />
+                                    <MenuItem Header="导出列表为 CSV..." Command="{Binding ExportCsvCommand}" />
+                                    <MenuItem Header="导出列表为 BCU XML..." Command="{Binding ExportXmlCommand}" />
+                                    <MenuItem Header="导出列表为 JSON..." Command="{Binding ExportJsonCommand}" />
+                                    <MenuItem Header="导出批处理卸载脚本 (.bat)..." Command="{Binding ExportBatchScriptCommand}" />
+                                    <MenuItem Header="导出商店应用 PowerShell 移除脚本 (.ps1)..." Command="{Binding ExportStorePs1Command}" />
+                                    <Separator />
+                                    <MenuItem Header="启动项与自启服务管理..." Command="{Binding OpenStartupManagerCommand}" />
+                                    <MenuItem Header="创建 Windows 系统还原点" Command="{Binding CreateSystemRestoreCommand}" />
+                                    <MenuItem Header="打开系统还原向导..." Command="{Binding LaunchSystemRestoreUiCommand}" />
+                                    <MenuItem Header="打开磁盘清理 (cleanmgr)..." Command="{Binding LaunchDiskCleanupCommand}" />
+                                    <MenuItem Header="打开启用或关闭 Windows 功能..." Command="{Binding LaunchWinFeaturesCommand}" />
+                                    <MenuItem Header="打开传统控制面板程序和功能..." Command="{Binding LaunchAppWizCommand}" />
+                                    <Separator />
+                                    <MenuItem Header="偏好设置..." Command="{Binding OpenSettingsCommand}" />
+                                    <MenuItem Header="关于 BCUninstaller..." Command="{Binding OpenAboutCommand}" />
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Clean Application List -->
+            <DataGrid x:Name="AppsDataGrid"
+                      Grid.Row="1"
+                      Style="{StaticResource StyleB.DataGrid}"
+                      RowStyle="{StaticResource StyleB.AppDataGridRow}"
+                      ItemsSource="{Binding FilteredView}"
+                      SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
+                      MouseDoubleClick="AppsDataGrid_MouseDoubleClick">
+                <DataGrid.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.ContainerStyle>
+                            <Style TargetType="{x:Type GroupItem}">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type GroupItem}">
+                                            <StackPanel>
+                                                <Border Background="{DynamicResource Brush.Frame}"
+                                                        BorderBrush="{DynamicResource Brush.Border}"
+                                                        BorderThickness="0,0,0,1"
+                                                        Padding="14,5">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding Name}" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource Brush.FocusAccent}" />
+                                                        <TextBlock Text="{Binding ItemCount, StringFormat=' ({0})'}" FontSize="11" Foreground="{DynamicResource Brush.TextMuted}" Margin="4,0,0,0" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <ItemsPresenter />
+                                            </StackPanel>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </GroupStyle.ContainerStyle>
+                    </GroupStyle>
+                </DataGrid.GroupStyle>
+
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="卸载选中应用..." Command="{Binding UninstallSelectedCommand}" InputGestureText="Delete" />
+                        <MenuItem Header="静默卸载选中应用..." Command="{Binding QuietUninstallSelectedCommand}" />
+                        <MenuItem Header="修改 / 修复安装..." Command="{Binding ModifySelectedCommand}" />
+                        <Separator />
+                        <MenuItem Header="扫描应用残留..." Command="{Binding ScanJunkSelectedCommand}" />
+                        <MenuItem Header="查看详细属性..." Command="{Binding OpenPropertiesCommand}" InputGestureText="Enter" />
+                        <Separator />
+                        <MenuItem Header="打开安装目录" Command="{Binding OpenInstallFolderCommand}" />
+                        <MenuItem Header="打开卸载程序所在位置" Command="{Binding OpenUninstallerFolderCommand}" />
+                        <MenuItem Header="在注册表编辑器中定位" Command="{Binding OpenInRegeditCommand}" />
+                        <MenuItem Header="导出注册表备份 (.reg)..." Command="{Binding ExportRegistryBackupCommand}" />
+                        <Separator />
+                        <MenuItem Header="重命名显示名称..." Command="{Binding RenameEntryCommand}" />
+                        <MenuItem Header="编辑自定义备注..." Command="{Binding EditCustomNoteCommand}" />
+                        <MenuItem Header="访问官网 / 支持页面" Command="{Binding OpenAboutUrlCommand}" />
+                        <MenuItem Header="在线搜索该程序信息" Command="{Binding SearchOnlineCommand}" />
+                        <Separator />
+                        <MenuItem Header="复制程序名称" Command="{Binding CopyNamesCommand}" />
+                        <MenuItem Header="复制卸载命令行" Command="{Binding CopyUninstallStringsCommand}" />
+                        <MenuItem Header="复制注册表路径" Command="{Binding CopyRegPathsCommand}" />
+                        <MenuItem Header="复制产品代码 (GUID)" Command="{Binding CopyGuidsCommand}" />
+                        <MenuItem Header="复制完整信息摘要" Command="{Binding CopyFullInfoCommand}" />
+                        <Separator />
+                        <MenuItem Header="MSI 修改 / 修复安装..." Command="{Binding MsiModifyCommand}" />
+                        <MenuItem Header="MSI 标准卸载..." Command="{Binding MsiUninstallCommand}" />
+                        <MenuItem Header="MSI 静默卸载..." Command="{Binding MsiQuietUninstallCommand}" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+
+                <DataGrid.Columns>
+                    <!-- Checkbox column -->
+                    <DataGridTemplateColumn Width="44" MinWidth="44" MaxWidth="48" CanUserResize="False" CanUserSort="False">
+                        <DataGridTemplateColumn.Header>
+                            <CheckBox x:Name="SelectAllCheckBox"
+                                      Style="{StaticResource StyleB.CheckBox}"
+                                      HorizontalAlignment="Center"
+                                      ToolTip="全选 / 取消全选当前可见列表"
+                                      Click="SelectAllCheckBox_Click" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox Style="{StaticResource StyleB.CheckBox}"
+                                          IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Column 1: App Icon + Name + Publisher -->
+                    <DataGridTemplateColumn Header="应用程序" Width="*" MinWidth="280" SortMemberPath="DisplayName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid VerticalAlignment="Center" Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="26"
+                                            Height="26"
+                                            CornerRadius="5"
+                                            Background="{DynamicResource Brush.Subtle}"
+                                            BorderBrush="{DynamicResource Brush.Border}"
+                                            BorderThickness="1"
+                                            Margin="0,0,10,0"
+                                            VerticalAlignment="Center">
+                                        <Grid>
+                                            <Viewbox Width="13" Height="13">
+                                                <Path Data="{StaticResource Icon.AppFallback}"
+                                                      Stroke="{DynamicResource Brush.TextMuted}"
+                                                      StrokeThickness="1.5"
+                                                      StrokeLineJoin="Round">
+                                                    <Path.Style>
+                                                        <Style TargetType="Path">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Path.Style>
+                                                </Path>
+                                            </Viewbox>
+                                            <Image Width="18" Height="18" Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DisplayName}"
+                                                   FontSize="12.5"
+                                                   FontWeight="Medium"
+                                                   Foreground="{DynamicResource Brush.TextPrimary}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding PublisherDisplay}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource Brush.TextMuted}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="0,1,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Column 2: Version -->
+                    <DataGridTextColumn Header="版本"
+                                        Width="120"
+                                        MinWidth="90"
+                                        Binding="{Binding VersionText}">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
+                                <Setter Property="FontSize" Value="12" />
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <!-- Column 3: Install Date -->
+                    <DataGridTextColumn Header="安装日期"
+                                        Width="105"
+                                        MinWidth="95"
+                                        Binding="{Binding InstallDateText}"
+                                        SortMemberPath="InstallDate">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
+                                <Setter Property="FontSize" Value="12" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <!-- Column 4: Size -->
+                    <DataGridTextColumn Header="占用大小"
+                                        Width="112"
+                                        MinWidth="92"
+                                        Binding="{Binding SizeText}"
+                                        SortMemberPath="SizeKb">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style BasedOn="{StaticResource StyleB.DataGridColumnHeader}" TargetType="DataGridColumnHeader">
+                                <Setter Property="HorizontalContentAlignment" Value="Right" />
+                                <Setter Property="Padding" Value="10,9,16,9" />
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right" />
+                                <Setter Property="Margin" Value="0,0,6,0" />
+                                <Setter Property="FontWeight" Value="Medium" />
+                                <Setter Property="FontSize" Value="12" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <!-- Column 5: Compact Status Badges -->
+                    <DataGridTemplateColumn Header="属性标签" Width="185" MinWidth="150" SortMemberPath="NeedsAttention">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ItemsControl ItemsSource="{Binding Badges}"
+                                              ToolTip="{Binding BadgeTooltip}"
+                                              VerticalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Optional Toggleable Columns -->
+                    <DataGridTextColumn Header="发布商"
+                                        Width="160"
+                                        MinWidth="110"
+                                        Binding="{Binding PublisherDisplay}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowPublisher, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="安装位置"
+                                        Width="220"
+                                        MinWidth="130"
+                                        Binding="{Binding InstallLocation}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowInstallLocation, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="卸载方式"
+                                        Width="135"
+                                        MinWidth="105"
+                                        Binding="{Binding UninstallerKindText}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowUninstallerKind, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="架构"
+                                        Width="65"
+                                        MinWidth="55"
+                                        Binding="{Binding ArchitectureText}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowArchitecture, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="数字签名"
+                                        Width="115"
+                                        MinWidth="95"
+                                        Binding="{Binding CertificateStatusText}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowCertificate, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="启动项"
+                                        Width="95"
+                                        MinWidth="80"
+                                        Binding="{Binding HasStartupsText}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowStartups, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="卸载命令"
+                                        Width="240"
+                                        MinWidth="150"
+                                        Binding="{Binding UninstallString}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowUninstallString, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="静默命令"
+                                        Width="240"
+                                        MinWidth="150"
+                                        Binding="{Binding QuietUninstallString}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowQuietUninstallString, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="产品代码"
+                                        Width="210"
+                                        MinWidth="140"
+                                        Binding="{Binding BundleProviderKeyText}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowProductCode, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="注册表路径"
+                                        Width="260"
+                                        MinWidth="160"
+                                        Binding="{Binding RegistryPath}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowRegistryPath, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                    <DataGridTextColumn Header="自定义备注"
+                                        Width="160"
+                                        MinWidth="110"
+                                        Binding="{Binding CustomNote}"
+                                        Visibility="{Binding Data.ColumnVisibility.ShowCustomNote, Source={StaticResource VmProxy}, Converter={StaticResource BoolToVis}}" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Bottom Status Bar -->
+            <Border Grid.Row="2"
+                    Background="{DynamicResource Brush.Frame}"
+                    BorderBrush="{DynamicResource Brush.Border}"
+                    BorderThickness="0,1,0,0"
+                    Padding="14,7">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="7" Height="7" Margin="0,0,8,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="{DynamicResource Brush.Ok}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                            <Setter Property="Fill" Value="{DynamicResource Brush.FocusAccent}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <TextBlock Text="{Binding StatusMessage}"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource Brush.TextMuted}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SelectedReclaimableText}"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource Brush.TextPrimary}"
+                                   FontWeight="Medium"
+                                   VerticalAlignment="Center" />
+                        <Button Margin="10,0,0,0"
+                                Padding="8,3"
+                                MinHeight="24"
+                                FontSize="11.5"
+                                Style="{StaticResource StyleB.Button.Ghost}"
+                                Command="{Binding ClearSelectionCommand}"
+                                Visibility="{Binding HasChecked, Converter={StaticResource BoolToVis}}"
+                                Content="取消勾选" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

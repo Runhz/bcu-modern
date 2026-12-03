@@ -9,20 +9,21 @@ using System.Windows.Forms;
 using BrightIdeasSoftware;
 using Klocman.IO;
 using Klocman.Tools;
-using Scripting;
 using UniversalUninstaller.Properties;
 
 namespace UniversalUninstaller
 {
     public partial class TargetList : UserControl
     {
-        static readonly FileSystemObjectClass FileSystemObject;
+        static readonly dynamic FileSystemObject;
 
         static TargetList()
         {
             try
             {
-                FileSystemObject = new FileSystemObjectClass();
+                var fsoType = Type.GetTypeFromProgID("Scripting.FileSystemObject");
+                if (fsoType != null)
+                    FileSystemObject = Activator.CreateInstance(fsoType);
             }
             catch (Exception ex)
             {
@@ -67,7 +68,10 @@ namespace UniversalUninstaller
             if (treeEntry.IsDirectory == false)
                 return FileSize.FromBytes(((FileInfo)treeEntry.FileSystemInfo).Length);
 
-            if (FileSystemObject == null || treeEntry.FileSystemInfo is not DirectoryInfo dirInfo || !dirInfo.Exists)
+            if (FileSystemObject is null)
+                return FileSize.Empty;
+
+            if (treeEntry.FileSystemInfo is not DirectoryInfo dirInfo || !dirInfo.Exists)
                 return FileSize.Empty;
 
             try

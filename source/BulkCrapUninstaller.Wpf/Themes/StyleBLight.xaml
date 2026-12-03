@@ -1,0 +1,85 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Style B · 极简线性工作室风 (Light) -->
+    <Color x:Key="Color.Frame">#FAFAFA</Color>
+    <Color x:Key="Color.Surface">#FFFFFF</Color>
+    <Color x:Key="Color.SurfaceAlt">#FCFCFD</Color>
+    <Color x:Key="Color.Subtle">#F4F4F5</Color>
+    <Color x:Key="Color.Hover">#F4F4F5</Color>
+    <Color x:Key="Color.Selected">#ECEEFB</Color>
+    <Color x:Key="Color.Border">#E4E4E7</Color>
+    <Color x:Key="Color.BorderStrong">#D4D4D8</Color>
+    <Color x:Key="Color.TextPrimary">#18181B</Color>
+    <Color x:Key="Color.TextMuted">#71717A</Color>
+
+    <Color x:Key="Color.Accent">#18181B</Color>
+    <Color x:Key="Color.AccentHover">#27272A</Color>
+    <Color x:Key="Color.AccentFg">#FFFFFF</Color>
+    <Color x:Key="Color.FocusAccent">#5E6AD2</Color>
+
+    <Color x:Key="Color.Danger">#DC2626</Color>
+    <Color x:Key="Color.DangerHover">#B91C1C</Color>
+    <Color x:Key="Color.DangerText">#DC2626</Color>
+    <Color x:Key="Color.DangerSubtle">#FEF2F2</Color>
+    <Color x:Key="Color.DangerBorder">#FECACA</Color>
+
+    <Color x:Key="Color.Warn">#D97706</Color>
+    <Color x:Key="Color.WarnText">#B45309</Color>
+    <Color x:Key="Color.WarnSubtle">#FFFBEB</Color>
+    <Color x:Key="Color.WarnBorder">#FDE68A</Color>
+
+    <Color x:Key="Color.Ok">#16A34A</Color>
+    <Color x:Key="Color.OkText">#15803D</Color>
+    <Color x:Key="Color.OkSubtle">#F0FDF4</Color>
+    <Color x:Key="Color.OkBorder">#BBF7D0</Color>
+
+    <Color x:Key="Color.Info">#4F46E5</Color>
+    <Color x:Key="Color.InfoText">#4338CA</Color>
+    <Color x:Key="Color.InfoSubtle">#EEF2FF</Color>
+    <Color x:Key="Color.InfoBorder">#C7D2FE</Color>
+
+    <Color x:Key="Color.ToggleTrackOff">#D4D4D8</Color>
+    <Color x:Key="Color.ScrollThumb">#D4D4D8</Color>
+    <Color x:Key="Color.ScrollThumbHover">#A1A1AA</Color>
+
+    <SolidColorBrush x:Key="Brush.Frame" Color="{StaticResource Color.Frame}" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
+    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="{StaticResource Color.SurfaceAlt}" />
+    <SolidColorBrush x:Key="Brush.Subtle" Color="{StaticResource Color.Subtle}" />
+    <SolidColorBrush x:Key="Brush.Hover" Color="{StaticResource Color.Hover}" />
+    <SolidColorBrush x:Key="Brush.Selected" Color="{StaticResource Color.Selected}" />
+    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.BorderStrong" Color="{StaticResource Color.BorderStrong}" />
+    <SolidColorBrush x:Key="Brush.TextPrimary" Color="{StaticResource Color.TextPrimary}" />
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="{StaticResource Color.TextMuted}" />
+
+    <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Accent}" />
+    <SolidColorBrush x:Key="Brush.AccentHover" Color="{StaticResource Color.AccentHover}" />
+    <SolidColorBrush x:Key="Brush.AccentFg" Color="{StaticResource Color.AccentFg}" />
+    <SolidColorBrush x:Key="Brush.FocusAccent" Color="{StaticResource Color.FocusAccent}" />
+
+    <SolidColorBrush x:Key="Brush.Danger" Color="{StaticResource Color.Danger}" />
+    <SolidColorBrush x:Key="Brush.DangerHover" Color="{StaticResource Color.DangerHover}" />
+    <SolidColorBrush x:Key="Brush.DangerText" Color="{StaticResource Color.DangerText}" />
+    <SolidColorBrush x:Key="Brush.DangerSubtle" Color="{StaticResource Color.DangerSubtle}" />
+    <SolidColorBrush x:Key="Brush.DangerBorder" Color="{StaticResource Color.DangerBorder}" />
+
+    <SolidColorBrush x:Key="Brush.Warn" Color="{StaticResource Color.Warn}" />
+    <SolidColorBrush x:Key="Brush.WarnText" Color="{StaticResource Color.WarnText}" />
+    <SolidColorBrush x:Key="Brush.WarnSubtle" Color="{StaticResource Color.WarnSubtle}" />
+    <SolidColorBrush x:Key="Brush.WarnBorder" Color="{StaticResource Color.WarnBorder}" />
+
+    <SolidColorBrush x:Key="Brush.Ok" Color="{StaticResource Color.Ok}" />
+    <SolidColorBrush x:Key="Brush.OkText" Color="{StaticResource Color.OkText}" />
+    <SolidColorBrush x:Key="Brush.OkSubtle" Color="{StaticResource Color.OkSubtle}" />
+    <SolidColorBrush x:Key="Brush.OkBorder" Color="{StaticResource Color.OkBorder}" />
+
+    <SolidColorBrush x:Key="Brush.Info" Color="{StaticResource Color.Info}" />
+    <SolidColorBrush x:Key="Brush.InfoText" Color="{StaticResource Color.InfoText}" />
+    <SolidColorBrush x:Key="Brush.InfoSubtle" Color="{StaticResource Color.InfoSubtle}" />
+    <SolidColorBrush x:Key="Brush.InfoBorder" Color="{StaticResource Color.InfoBorder}" />
+
+    <SolidColorBrush x:Key="Brush.ToggleTrackOff" Color="{StaticResource Color.ToggleTrackOff}" />
+    <SolidColorBrush x:Key="Brush.ScrollThumb" Color="{StaticResource Color.ScrollThumb}" />
+    <SolidColorBrush x:Key="Brush.ScrollThumbHover" Color="{StaticResource Color.ScrollThumbHover}" />
+</ResourceDictionary>
